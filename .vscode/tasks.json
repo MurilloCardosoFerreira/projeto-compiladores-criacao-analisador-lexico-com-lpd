@@ -1,0 +1,65 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Compilar todos os arquivos C",
+			"type": "shell",
+			"command": "gcc -Wall -Wextra -std=c99 -o projeto main.c lexer.c token.c",
+			"args": [],
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Compilar todos os arquivos C",
+			"type": "shell",
+			"command": "gcc -Wall -Wextra -std=c99 -o projeto main.c get_next_token.c keyword_map.c lexer.c read_identifier_or_reserved_word.c read_number.c read_string_or_char.c token.c token_type.c",
+			"args": [],
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Compilar todos os arquivos C",
+			"type": "shell",
+			"command": "gcc -Wall -Wextra -std=c99 -o projeto main.c get_next_token.c keyword_map.c lexer.c read_identifier_or_reserved_word.c read_number.c read_string_or_char.c token.c token_type.c",
+			"args": [],
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Compilar todos os arquivos C",
+			"type": "shell",
+			"command": "gcc -Wall -Wextra -std=c99 -o projeto main.c get_next_token.c keyword_map.c lexer.c read_identifier_or_reserved_word.c read_number.c read_string_or_char.c token.c token_type.c",
+			"args": [],
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Compilar todos os arquivos C",
+			"type": "shell",
+			"command": "gcc -Wall -Wextra -std=c99 -o projeto main.c get_next_token.c keyword_map.c lexer.c read_identifier_or_reserved_word.c read_number.c read_string_or_char.c token.c token_type.c",
+			"args": [],
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "Compilar todos os arquivos C",
+			"type": "shell",
+			"command": "gcc -Wall -Wextra -std=c99 -o projeto main.c get_next_token.c keyword_map.c lexer.c read_identifier_or_reserved_word.c read_number.c read_string_or_char.c token.c token_type.c",
+			"args": [],
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
+		}
+	]
+}

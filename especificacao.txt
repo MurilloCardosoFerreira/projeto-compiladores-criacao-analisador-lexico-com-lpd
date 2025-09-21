@@ -1,0 +1,508 @@
+LPD –LINGUAGEM DE
+PROGRAMAÇÃO DIDÁTICA
+Manual da linguagem
+
+Leandro Carlos Fernandes
+2025
+
+Versão 1.0
+
+1
+
+2
+
+Sumário
+LPD - Linguagem de Programação Didática .................................................. 3
+Tipos de dados primitivos: ......................................................................... 3
+Declaração de variáveis (simples e vetores) .............................................. 3
+Delimitadores ............................................................................................. 4
+Operadores ................................................................................................ 4
+Blocos de comandos .................................................................................. 5
+Comandos de entrada e saída (read, write) ............................................... 5
+o
+
+Comando WRITE: ........................................................................... 5
+
+o
+
+Comando READ: ............................................................................. 6
+
+Comando de decisão (if) ............................................................................ 6
+Comandos de repetição (for, while, repeat)................................................ 7
+o
+
+Comando FOR ................................................................................ 7
+
+o
+
+Comando WHILE ............................................................................. 7
+
+o
+
+Comando REPEAT ... UNTIL ........................................................... 8
+
+Palavras reservadas .................................................................................. 8
+Estrutura de um programa em LPD............................................................ 8
+Sub-rotinas (procedimentos e funções)...................................................... 9
+Exemplos de programas em LPD............................................................. 11
+
+Compiladores
+
+3
+
+LPD - Linguagem de Programação Didática
+Trata-se de uma linguagem de programação simplificada, com o propósito
+de auxiliar no aprendizado do projeto e construção de compiladores.
+Podemos iniciar uma descrição da linguagem LPD por seus elementos
+básicos, mas em termos gerais, podemos descrevê-la como uma linguagem
+que apresenta uma característica mista, com sintaxe, estrutura e comandos
+similares as linguagens de programação Pascal e C.
+Analisemos, então, cada elemento separadamente:
+
+Tipos de dados primitivos:
+Dispomos apenas de três tipos para o armazenamento de dados, sendo
+eles: int, float e char, destinados respectivamente para valores inteiros, reais
+e caracteres simples. Não há uma especificação de tipo para as strings, uma
+vez que estas devem ser entendidas como vetores de caracteres cujo
+tamanho deve ter entre 1 e 255 caracteres.
+
+Declaração de variáveis (simples e vetores)
+A linguagem LPD especifica apenas variáveis homogêneas, quer sejam
+simples ou compostas, embora não sejam suportados vetores
+multidimensionais (matrizes).
+Sintaxe:
+<tipo> <identificador>;
+<tipo> <identificador>, <identificador>, ..., <identificador>;
+
+Apesar de a sintaxe ser similar à que é especificada na linguagem C, a
+usual prática de inicializar variáveis no momento da declaração não é um
+recurso suportado pela linguagem LPD.
+A declaração de vetores segue as mesmas definições, tendo sua sintaxe
+na seguinte forma:
+<tipo> <identificador>[<tamanho>];
+
+Observe que, em LPD, os vetores são indexados por inteiros de 1 até o
+valor correspondente ao tamanho estabelecido quando da definição
+(declaração) do vetor.
+Compiladores
+
+4
+
+Delimitadores
+Alguns caracteres têm função específica dentro de uma linguagem,
+desempenhando a tarefa de marcar o início e o fim de alguns elementos de
+programação. Em LPD, os caracteres a seguir são utilizados para delimitar:
+"..." Strings
+'...' Caractere
+{...} Comentários
+
+Operadores
+Todas as operações matemáticas (lógicas e aritméticas) e de
+armazenamento (atribuição) são identificadas por símbolos que as
+representam. Desta forma, as linguagens de programação definem um
+conjunto de símbolos – formados por um ou mais caracteres – que determinam
+qual é a operação desejada, bem como, a quantidade de operandos
+envolvidos nela.
+A seguir, pode-se encontrar uma lista relacionando a operação, o operador
+(símbolo) em LPD e a funcionalidade desempenhada por ele.
+Categoria
+Atribuição
+Aritméticos
+
+Operador
+<+
+
+/
+
+Relacionais
+
+==
+!=
+>
+<
+>=
+<=
+
+Lógicos
+
+and
+or
+not
+
+Operação
+Armazena valor em variáveis
+Adição
+Subtração
+Multiplicação
+Divisão de inteiros e reais
+Igualdade
+Diferença
+Maior
+Menor
+Maior ou igual
+Menor ou igual
+Conjunção
+Disjunção
+Negação
+
+Compiladores
+
+5
+
+Blocos de comandos
+Na linguagem LPD, sempre que for necessário o agrupamento de mais de
+uma linha de comando, definindo assim um bloco de comandos, devemos
+utilizar as palavras reservadas begin e end, identificando, respectivamente, o
+início e o fim do conjunto de comandos.
+Internamente, um bloco de comandos pode conter: nenhum, um ou vários
+comandos, inclusive, outros blocos de comandos. Assim, podemos definir sua
+sintaxe como:
+begin
+<comando ou comandos ou bloco de comandos>
+end
+
+Vale ressaltar que um bloco de comando vazio, isto é, aquele que não
+conter nenhum comando, é efetivamente, um trecho de código sem efeito.
+
+Comandos de entrada e saída (read, write)
+A linguagem LPD apresenta um comando para realizar as operações de
+saída de dados em vídeo – write – e outro para a entrada de dados, a partir do
+teclado – read. Sua sintaxe segue mais ou menos as mesmas regras da
+linguagem Pascal, isto é:
+
+o Comando WRITE:
+Este comando é responsável por escrever na tela:
+• caracteres;
+• strings;
+• o conteúdo de variáveis;
+• resultados de expressões, ou
+• retorno de chamadas de sub-rotina.
+Sua sintaxe é dada por:
+write( <elemento> ) ;
+
+... ou ainda, por:
+write( <elemento>, <elemento>, ... , <elemento> ) ;
+
+Compiladores
+
+6
+
+Note que este comando suporta a escrita de múltiplos elementos
+simultaneamente, ou seja, é possível informar mais do que um parâmetro
+simplesmente separando-os por vírgulas.
+
+o Comando READ:
+Este comando recebe os dados provenientes do teclado e os armazena na
+memória, segundo a variável que lhe é informada. Desta forma, este comando
+não suporta parâmetros que não sejam variáveis. Assim, sua sintaxe fica
+definida como:
+read( <variável> ) ;
+
+Observe que, diferentemente do comando de escrita, o comando read não
+suporta múltiplos parâmetros, então, no caso do programador desejar realizar
+a leitura de vários dados, este deverá empregar o comando várias vezes, uma
+para cada leitura.
+
+Comando de decisão (if)
+Controla o fluxo de execução, sendo capaz de direcioná-lo para um trecho
+ou outro do programa de acordo com o resultado da avaliação de uma
+expressão, que pode ser lógica ou numérica. A linguagem LPD dispõe de
+apenas um comando dessa natureza: o comando if.
+Em sua sintaxe, o emprego dos parênteses na expressão é obrigatório,
+tendo o comando, a seguinte estrutura:
+if ( <expressão> ) then
+<comando ou bloco de comandos> ;
+
+... ou ainda, pela variação:
+if ( <expressão> ) then
+<comando ou bloco de comandos>
+else
+<comando ou bloco de comandos> ;
+
+Seu funcionamento é simples e idêntico ao das demais linguagens de
+programação. O fluxo de execução é direcionado para o comando ou para o
+bloco de comandos imediatamente após a palavra reservada then sempre que
+a expressão seja avaliada como verdadeira. Caso o resultado da expressão
+Compiladores
+
+7
+
+seja falso, o fluxo é direcionado para o primeiro comando subsequente ao
+bloco da seção then, no primeiro caso; ou para o comando (ou bloco) da seção
+else, no segundo caso.
+
+Comandos de repetição (for, while, repeat)
+Para a definição de blocos de repetição, a linguagem LPD dispõe de três
+diferentes comandos: o comando for, a ser empregado sempre que a
+quantidade de iterações for pré-determinada; e os comandos while e repeat,
+para os casos em que uma determinada condição deva ser satisfeita para
+terminar as iterações.
+
+o Comando FOR
+Este comando é destinado para realizar a repetição de certo trecho de
+código, numa quantidade específica e previamente sabida de iterações.
+Observe sua sintaxe:
+for ( <1ºtermo> ; <2ºtermo> ; <3ºtermo> )
+<comando ou bloco de comandos> ;
+
+Seu funcionamento é determinado por seus termos, sendo o primeiro –
+habitualmente um comando de atribuição – executado uma única vez, quando
+o comando for é alcançado pelo fluxo de execução; o segundo, uma expressão
+ou variável que, resultando em falso, interrompe o processo iterativo; e por
+fim, o terceiro, executado sempre que uma repetição seja completada.
+Observe que desta forma, o primeiro e terceiro termo do comando não são
+obrigatórios, embora o emprego adequado do ponto e vírgula é fundamental
+para a correta interpretação dos termos que compõe o comando.
+
+o Comando WHILE
+De sintaxe mais simples que o comando anterior, o while é um comando
+de repetição condicional, ou seja, tem seu processo iterativo determinado por
+uma expressão que deve resultar em verdadeiro para que se proceda a
+execução do comando ou bloco de comando que o sucede.
+Em outras palavras, este comando determina a repetição de um trecho de
+código enquanto a avaliação de sua condição seja verdadeira, é dado na
+forma:
+Compiladores
+
+8
+
+while ( <expressão> )
+<comando ou bloco de comandos> ;
+
+o Comando REPEAT ... UNTIL
+Sendo também um comando condicional, o repeat...until diferencia-se do
+while em dois aspectos: quanto a sintaxe e quanto ao critério de parada.
+Sua sintaxe fica definida da seguinte maneira:
+repeat
+<comando ou comandos>
+until ( <expressão> ) ;
+
+Assim, por empregar duas palavras em sua estrutura sintática, torna-se
+dispensável a utilização das palavras begin e end para demarcar um bloco de
+comandos.
+Por avaliar a condição apenas ao término do bloco, os comandos
+localizados entre as palavras repeat e until terão sido executados uma vez.
+Neste ponto, o comando decidirá por realizar uma iteração se a condição
+avaliada ainda não tiver sido satisfeita, ou seja, resultar em falso.
+
+Palavras reservadas
+A seguir, temos uma lista com todas as palavras que apresentam algum
+significado dentro da linguagem e que não devem ser utilizadas como
+identificadores pelo programador:
+and, begin, char, else, end, float, for, if, int, not,
+or, prg, read, repeat, return, subrot, then, until, var,
+void, while e write
+
+Estrutura de um programa em LPD
+Um programa na linguagem LPD deve atender a seguinte estrutura:
+prg <nome do programa> ;
+<bloco de comandos> .
+
+Compiladores
+
+9
+
+É bem sabido que muitos programas necessitem declarar variáveis, assim,
+isto deve ser feito em um ponto específico do programa. De igual maneira, o
+programador que deseje definir ao menos uma sub-rotina, deve fazê-lo em
+uma seção específica do código.
+Cada seção deve ser iniciada com uma palavra-chave, sendo a palavra var
+utilizada para determinar que haverá uma seção onde variáveis serão
+declaradas; e subrot para indicar que, além do código principal, serão
+definidas sub-rotinas.
+A utilização dessas seções é facultativa e independente uma da outra,
+assim o programador poderá utilizar uma ou outra, ou ainda, as duas
+simultaneamente. De qualquer modo, o programador deve obedecer a uma
+localização estrutural destas seções em seu programa.
+Podemos definir a estrutura de um programa genérico como um modelo
+mais completo, ficando evidente a localização de cada seção, como se segue:
+prg <nome do programa> ;
+var
+<declaração de variáveis globais>
+subrot
+<definição de sub-rotinas>
+<bloco de comandos principal> .
+
+Sub-rotinas (procedimentos e funções)
+Como já sabemos, a linguagem LPD suporta a definição de sub-rotinas,
+feitas em uma seção específica do código fonte e obedecendo a seguinte
+estrutura sintática:
+<tipo de retorno> <nome> ( <lista de parâmetros> )
+<bloco de comandos> ;
+
+Habitualmente as sub-rotinas são divididas em procedimentos e funções,
+que na verdade, são apenas nomenclaturas com o intuito de diferenciar subrotinas que não retornam valores das que devolvem algum valor. Assim, em
+LPD podemos estabelecer como retorno qualquer um dos tipos básicos, ou
+ainda, utilizar a palavra void a fim de indicar que se trata de uma sub-rotina
+que não retorna valor algum.
+Quanto aos nomes que identificam uma sub-rotina, o programador tem a
+liberdade de escolher qualquer um entre aqueles que formarem
+
+Compiladores
+
+10
+
+identificadores válidos na linguagem. Sugere-se que seja empregado um
+nome coerente com a tarefa realizada pela sub-rotina.
+Comumente, as sub-rotinas realizam seu processamento considerando
+algum dado externo, que lhe seja informado no momento de sua chamada.
+Esta característica é predefinida em seu cabeçalho, no momento de sua
+definição. Assim, toda sub-rotina que não necessitar de parâmetros deverá
+definir uma lista vazia em seu cabeçalho, enquanto as demais devem seguir
+os seguintes critérios:
+❖ Cada parâmetro deve ser separado dos demais por uma vírgula
+❖ A cada parâmetro, um tipo deve estar associado. Deste modo, mesmo
+que tenhamos mais do que um parâmetro do mesmo tipo, cada um deles
+deve especificá-lo novamente.
+❖ Os parâmetros deverão ser informados, no momento da chamada, na
+mesma ordem e compatibilidade de tipo em que foram especificados no
+cabeçalho da função, quando da sua definição.
+❖ Por se apresentarem funcionalidade similar a das variáveis, os
+parâmetros estão sujeitos as mesmas regras, sendo encarados com
+escopo local à sub-rotina em que foram definidos.
+Note que não é suportada a passagem de parâmetros por referência, uma
+vez que a linguagem LPD não define operações com ponteiros.
+De igual maneira que o programa principal, uma sub-rotina pode apresentar
+uma seção para a declaração de variáveis locais, bem como, uma seção para
+a definição de outras sub-rotinas que sejam locais a ela. Podemos então dizer
+que sua sintaxe na forma mais completa seria:
+<tipo de retorno> <nome> ( <lista de parâmetros> )
+var
+<declaração de variáveis locais>
+subrot
+<definição de sub-rotinas locais>
+<bloco de comandos da sub-rotina> ;
+
+É possível perceber, desta maneira, que a linguagem suporta o
+aninhamento de sub-rotinas, embora essa prática não seja muito habitual em
+mais do que um ou dois níveis. Um exemplo de programa que utiliza essa ideia
+é apresentado juntamente com os demais exemplos.
+
+Compiladores
+
+11
+
+Exemplos de programas em LPD
+O programa mais simples e mais comum quando da introdução de uma
+nova linguagem é o “Olá Mundo!”. Assim, nosso primeiro exemplo será a sua
+codificação em LPD.
+prg Exemplo_01;
+begin
+write("Olá mundo!");
+end.
+
+Mesmo os programas mais simples, realizam algum tipo de entrada e saída
+de dados, portanto o exemplo que se seque declara uma variável do tipo int
+para armazenar um valor inteiro digitado pelo usuário e escreve o valor
+digitado na tela.
+prg Exemplo_02;
+var
+int x;
+begin
+write("Entre com um número inteiro:");
+read(x);
+write("O número que você digitou é:",x);
+end.
+
+Neste exemplo, temos um programa que define e invoca uma sub-rotina
+chamada soma, responsável por realizar a adição dos dois valores inteiros
+que lhe sejam passados como parâmetro, escrevendo o resultado de seu
+processamento no vídeo.
+prg EXEMPLO_03;
+subrot
+int SOMA(int A, int B)
+begin
+return A+B;
+end;
+begin
+write(SOMA(1,2));
+end.
+
+O problema de verificar se, dadas quaisquer três medidas inteiras, elas
+formam um triângulo e de qual tipo ele seria, é um exemplo interessante para
+demonstrar a questão do aninhamento de comandos if’s, bem como, a
+utilização dos operadores lógicos nas expressões. Assim, temos:
+Compiladores
+
+12
+
+prg Exemplo_04;
+var
+int a,b,c;
+begin
+write("Entre com três valores inteiros:");
+read(a);
+read(b);
+read(c);
+if ((a+b>c) or (a+c>b) or (b+c>a)) then
+write("Essas medidas não formam um triângulo.")
+else
+if ((a==b)and(b==c)) then
+write("As medidas formam um triângulo eqüilátero")
+else if ((a!=b)and(b!=c)) then
+write("As medidas formam um triângulo escaleno")
+else
+write("As medidas formam um triângulo isósceles");
+end.
+
+Um bom exemplo da utilização do comando while é o processo para se
+determinar o valor da raiz quadrada de um número qualquer informado pelo
+usuário. Assim, o próximo programa implementa uma solução para esse
+cálculo, codificando-o por meio de um processo iterativo de fatoração:
+prg Exemplo_05;
+{Este programa calcula a raiz quadrada de um número}
+var
+float a,b,x,erro;
+begin
+x <- 1.5;
+erro <- 0.05;
+a <- 1;
+read(b);
+while ( (b-a) > erro )
+begin
+x <- (a+b)/2;
+if ( x*x < 2 ) then
+a <- x
+else
+b <- x;
+end;
+write(x);
+end.
+
+Outro exemplo que pode ser interessante é o que demonstra a questão do
+aninhamento de sub-rotinas. Assim, podemos criar um programa que calcule
+a soma dos n primeiros números de uma PA cujo primeiro elemento é 1 e de
+razão 1.
+Compiladores
+
+13
+
+prg Exemplo_06;
+var
+int max;
+subrot
+int SomatorioAteN(int n)
+var
+int i, total;
+subrot
+int Soma(int x, int y)
+begin
+write("Chamada #",i);
+return (x+y);
+end;
+begin
+total<-1;
+for(i<-2;i<=n;i<-i+1)
+total<-total+i;
+return total;
+end;
+{bloco de comandos principal}
+begin
+write("Entre com a qtde que deseja calcular:");
+read(max);
+write("O resultado é:", SomatorioAteN(max) );
+end.
+
+Compiladores
+
+
